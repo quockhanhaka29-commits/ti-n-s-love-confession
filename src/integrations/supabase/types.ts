@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -23,6 +23,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -53,12 +54,13 @@ export type Database = {
           planner_eyebrow: string
           planner_subtitle: string
           planner_title: string
-          timeline: Json
+          timeline: NonNullable<Json>
           updated_at: string
           welcome_headline: string
           welcome_subtext: string
           your_name: string
         }
+        ComputedFields: never
         Insert: {
           confession_line1?: string
           confession_line2?: string
@@ -70,7 +72,7 @@ export type Database = {
           planner_eyebrow?: string
           planner_subtitle?: string
           planner_title?: string
-          timeline?: Json
+          timeline?: NonNullable<Json>
           updated_at?: string
           welcome_headline?: string
           welcome_subtext?: string
@@ -87,7 +89,7 @@ export type Database = {
           planner_eyebrow?: string
           planner_subtitle?: string
           planner_title?: string
-          timeline?: Json
+          timeline?: NonNullable<Json>
           updated_at?: string
           welcome_headline?: string
           welcome_subtext?: string
@@ -108,6 +110,7 @@ export type Database = {
           reply_letter: string
           time: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string | null
@@ -143,6 +146,7 @@ export type Database = {
           youtube_id: string
           youtube_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -168,6 +172,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -188,6 +193,7 @@ export type Database = {
           device: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device?: string | null
